@@ -67,9 +67,13 @@
 
         html {
             scroll-padding-top: 90px;
+            max-width: 100%;
+            overflow-x: hidden;
         }
 
         body {
+            width: 100%;
+            max-width: 100%;
             font-family: 'Poppins', sans-serif;
             color: var(--text);
             background-color: var(--bg-dark);
@@ -107,6 +111,7 @@
         header {
             position: fixed;
             top: 0;
+            left: 0;
             width: 100%;
             z-index: 1000;
             padding: 15px 40px;
@@ -237,6 +242,7 @@
            HERO SECTION
         ========================================================= */
         .hero {
+            width: 100%;
             min-height: 88vh;
             padding: 100px 20px 30px;
             display: flex;
@@ -253,7 +259,7 @@
             text-transform: uppercase;
             color: var(--neon);
             line-height: 1.1;
-            word-break: break-word;
+            overflow-wrap: anywhere;
             text-shadow:
                 0.05em 0 0 var(--pink),
                 -0.025em -0.05em 0 #00ff00,
@@ -310,6 +316,7 @@
            SECTIONS
         ========================================================= */
         section {
+            width: calc(100% - 40px);
             max-width: 1100px;
             margin: 80px auto;
             padding: 40px;
@@ -317,13 +324,14 @@
             background: var(--card-bg);
             border-left: 4px solid var(--neon);
             opacity: 0;
-            transform: translateX(-24px);
+            transform: translateY(20px);
             transition: 0.8s ease-out, background 0.6s ease;
+            overflow-x: hidden;
         }
 
         section.visible {
             opacity: 1;
-            transform: translateX(0);
+            transform: translateY(0);
         }
 
         body.anime-dark section {
@@ -333,8 +341,11 @@
         section h2 {
             color: var(--neon);
             margin-bottom: 22px;
-            letter-spacing: 1.5px;
-            font-size: clamp(20px, 5vw, 28px);
+            letter-spacing: 1px;
+            font-size: clamp(17px, 4.5vw, 28px);
+            line-height: 1.3;
+            overflow-wrap: anywhere;
+            word-break: break-word;
         }
 
         section p {
@@ -347,11 +358,14 @@
         ========================================================= */
         .app-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
             gap: 22px;
+            width: 100%;
         }
 
         .card {
+            width: 100%;
+            min-width: 0;
             background: rgba(0, 0, 0, 0.28);
             padding: 26px;
             border: 1px solid var(--glass);
@@ -390,9 +404,12 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
             gap: 18px;
+            width: 100%;
         }
 
         .art-card {
+            width: 100%;
+            min-width: 0;
             position: relative;
             overflow: hidden;
             border: 1px solid var(--glass);
@@ -476,21 +493,34 @@
            NINJA SKILL SYSTEM
         ========================================================= */
         .skill {
-            margin: 28px 0;
+            width: 100%;
+            margin: 26px 0;
             position: relative;
         }
 
         .skill-label {
+            width: 100%;
             display: flex;
             justify-content: space-between;
             align-items: center;
             font-weight: bold;
-            letter-spacing: 0.8px;
+            letter-spacing: 0.6px;
             font-size: 13px;
-            gap: 10px;
+            gap: 8px;
+        }
+
+        .skill-label span:first-child {
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .skill-label span:last-child {
+            flex-shrink: 0;
+            color: var(--neon);
         }
 
         .bar {
+            width: 100%;
             height: 8px;
             background: rgba(255, 255, 255, 0.1);
             margin-top: 12px;
@@ -503,6 +533,7 @@
         .fill {
             height: 100%;
             width: 0;
+            max-width: 100%;
             background: linear-gradient(90deg, var(--neon), var(--pink));
             box-shadow: 0 0 8px var(--neon), 0 0 18px var(--pink);
             transition: width 1.8s cubic-bezier(0.22, 1, 0.36, 1);
@@ -513,16 +544,16 @@
         .fill::after {
             content: "✦";
             position: absolute;
-            right: -12px;
+            right: -10px;
             top: 50%;
             transform: translateY(-50%) rotate(0deg);
-            width: 24px;
-            height: 24px;
+            width: 22px;
+            height: 22px;
             display: flex;
             align-items: center;
             justify-content: center;
             color: var(--neon);
-            font-size: 24px;
+            font-size: 22px;
             font-weight: 900;
             text-shadow: 0 0 5px var(--neon), 0 0 12px var(--neon), 0 0 20px var(--pink);
             animation: ninjaSpin 1.5s linear infinite;
@@ -531,10 +562,10 @@
         .fill::before {
             content: "";
             position: absolute;
-            right: -8px;
+            right: -7px;
             top: 50%;
-            width: 18px;
-            height: 18px;
+            width: 16px;
+            height: 16px;
             transform: translateY(-50%) rotate(45deg);
             border: 1px solid var(--neon);
             box-shadow: 0 0 8px var(--neon);
@@ -631,15 +662,17 @@
            CONTACT FORM
         ========================================================= */
         #contactForm {
+            width: 100%;
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            gap: 14px;
         }
 
         #contactForm input,
         #contactForm textarea {
             width: 100%;
-            padding: 15px;
+            max-width: 100%;
+            padding: 14px;
             background: rgba(0, 0, 0, 0.5);
             border: 1px solid var(--glass);
             color: var(--text);
@@ -667,13 +700,14 @@
             color: var(--neon);
             display: none;
             margin-top: 5px;
-            word-break: break-word;
+            overflow-wrap: anywhere;
         }
 
         /* =========================================================
            FOOTER WITH 7-COLOR TRAVELING WAVE
         ========================================================= */
         footer {
+            width: 100%;
             position: relative;
             text-align: center;
             padding: 40px 20px;
@@ -760,7 +794,7 @@
         ========================================================= */
         @media (max-width: 768px) {
             html {
-                scroll-padding-top: 108px;
+                scroll-padding-top: 105px;
             }
 
             body {
@@ -778,24 +812,25 @@
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
+                gap: 8px;
             }
 
             header h1 {
-                font-size: 14px;
-                letter-spacing: 1.2px;
+                font-size: 13.5px;
+                letter-spacing: 1px;
             }
 
             nav {
                 justify-content: space-between;
-                gap: 6px;
+                gap: 4px;
                 width: 100%;
             }
 
             nav a {
                 margin-left: 0;
-                padding: 6px 4px;
-                font-size: 10px;
-                letter-spacing: 0.5px;
+                padding: 6px 3px;
+                font-size: 10.5px;
+                letter-spacing: 0.4px;
             }
 
             #theme-toggle {
@@ -803,16 +838,24 @@
                 min-width: 34px;
                 min-height: 34px;
                 padding: 4px 8px;
+                flex-shrink: 0;
             }
 
             section {
-                margin: 36px 14px;
-                padding: 22px 18px;
+                width: calc(100% - 24px);
+                margin: 28px auto;
+                padding: 22px 16px;
+            }
+
+            section h2 {
+                font-size: 16px;
+                letter-spacing: 0.6px;
+                margin-bottom: 18px;
             }
 
             .hero {
-                min-height: 76vh;
-                padding: 125px 16px 24px;
+                min-height: 75vh;
+                padding: 120px 16px 24px;
             }
 
             .typewriter {
@@ -823,18 +866,25 @@
                 animation: fadeIn 0.8s ease forwards;
             }
 
-            .app-grid {
+            .app-grid,
+            .art-grid {
                 grid-template-columns: 1fr;
                 gap: 16px;
             }
 
             .card {
-                padding: 20px;
+                padding: 18px;
             }
 
-            .art-grid {
-                grid-template-columns: 1fr;
-                gap: 14px;
+            .skill-label {
+                font-size: 11.5px;
+                letter-spacing: 0.4px;
+            }
+
+            #contactForm input,
+            #contactForm textarea {
+                padding: 12px;
+                font-size: 14px;
             }
 
             .btn-launch {
@@ -862,7 +912,7 @@
                 </span>
             </h1>
 
-            <button id="theme-toggle" class="mobile-only-toggle" title="Toggle Anime Dark Mode" aria-label="Toggle Anime Dark Mode">
+            <button id="theme-toggle" title="Toggle Anime Dark Mode" aria-label="Toggle Anime Dark Mode">
                 <i class="fa-solid fa-moon" id="theme-icon"></i>
             </button>
         </div>
