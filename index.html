@@ -62,6 +62,11 @@
             padding: 0;
             box-sizing: border-box;
             scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-padding-top: 90px;
         }
 
         body {
@@ -82,7 +87,7 @@
         ========================================================= */
         .verified-badge {
             color: var(--neon);
-            margin-left: 10px;
+            margin-left: 8px;
             display: inline-block;
             opacity: 0;
             transform: scale(0);
@@ -119,15 +124,15 @@
                 rgba(255, 79, 216, 0.35),
                 rgba(255, 0, 85, 0.35)
             );
-            background-color: rgba(10, 10, 18, 0.85);
+            background-color: rgba(10, 10, 18, 0.88);
             background-size: 300% 100%;
             animation: wave7Colors 8s linear infinite;
             backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
             border-bottom: 2px solid transparent;
             transition: 0.6s;
         }
 
-        /* Glowing 7-color traveling bottom line on Header */
         header::after {
             content: "";
             position: absolute;
@@ -151,7 +156,7 @@
         }
 
         body.anime-dark header {
-            background-color: rgba(8, 5, 18, 0.9);
+            background-color: rgba(8, 5, 18, 0.92);
             box-shadow: 0 4px 25px rgba(255, 79, 216, 0.15);
         }
 
@@ -172,6 +177,7 @@
         nav {
             display: flex;
             align-items: center;
+            flex-wrap: wrap;
         }
 
         nav a {
@@ -194,14 +200,19 @@
            THEME TOGGLE BUTTON
         ========================================================= */
         #theme-toggle {
-            background: rgba(0, 0, 0, 0.45);
+            background: rgba(0, 0, 0, 0.5);
             border: 1px solid var(--neon);
             color: var(--neon);
-            padding: 6px 12px;
+            padding: 8px 12px;
+            min-width: 38px;
+            min-height: 38px;
             border-radius: 4px;
             cursor: pointer;
             margin-left: 20px;
             transition: 0.4s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
 
         #theme-toggle:hover {
@@ -226,8 +237,8 @@
            HERO SECTION
         ========================================================= */
         .hero {
-            min-height: 90vh;
-            padding-top: 80px;
+            min-height: 88vh;
+            padding: 100px 20px 30px;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -237,10 +248,12 @@
         }
 
         .glitch {
-            font-size: clamp(36px, 8vw, 85px);
+            font-size: clamp(32px, 9vw, 85px);
             font-weight: 900;
             text-transform: uppercase;
             color: var(--neon);
+            line-height: 1.1;
+            word-break: break-word;
             text-shadow:
                 0.05em 0 0 var(--pink),
                 -0.025em -0.05em 0 #00ff00,
@@ -269,7 +282,8 @@
 
         .typewriter-wrap {
             display: inline-block;
-            margin-top: 15px;
+            margin-top: 16px;
+            max-width: 100%;
         }
 
         .typewriter {
@@ -303,7 +317,7 @@
             background: var(--card-bg);
             border-left: 4px solid var(--neon);
             opacity: 0;
-            transform: translateX(-40px);
+            transform: translateX(-24px);
             transition: 0.8s ease-out, background 0.6s ease;
         }
 
@@ -318,8 +332,14 @@
 
         section h2 {
             color: var(--neon);
-            margin-bottom: 25px;
+            margin-bottom: 22px;
             letter-spacing: 1.5px;
+            font-size: clamp(20px, 5vw, 28px);
+        }
+
+        section p {
+            line-height: 1.7;
+            font-size: 15px;
         }
 
         /* =========================================================
@@ -327,15 +347,15 @@
         ========================================================= */
         .app-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-            gap: 25px;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
         }
 
         .card {
-            background: rgba(0, 0, 0, 0.25);
-            padding: 30px;
+            background: rgba(0, 0, 0, 0.28);
+            padding: 26px;
             border: 1px solid var(--glass);
-            border-radius: 4px;
+            border-radius: 6px;
             transition: 0.3s;
             display: flex;
             flex-direction: column;
@@ -343,7 +363,8 @@
         }
 
         .card h3 {
-            margin: 15px 0 10px;
+            margin: 14px 0 8px;
+            font-size: 18px;
         }
 
         .card:hover {
@@ -367,17 +388,18 @@
         ========================================================= */
         .art-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
         }
 
         .art-card {
             position: relative;
             overflow: hidden;
             border: 1px solid var(--glass);
-            border-radius: 4px;
+            border-radius: 6px;
             aspect-ratio: 16 / 9;
             background: #0a0a0a;
+            cursor: pointer;
         }
 
         .art-card img {
@@ -386,6 +408,7 @@
             object-fit: cover;
             filter: grayscale(35%);
             transition: 0.5s;
+            display: block;
         }
 
         .art-info {
@@ -393,28 +416,31 @@
             bottom: -100%;
             left: 0;
             width: 100%;
-            background: linear-gradient(transparent, rgba(0, 0, 0, 0.92));
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.94));
             border-top: 2px solid var(--neon);
-            padding: 15px;
-            transition: 0.4s;
+            padding: 14px;
+            transition: 0.35s ease;
         }
 
         .art-info h4 {
             color: var(--neon);
-            font-size: 15px;
+            font-size: 14px;
         }
 
         .art-info p {
-            font-size: 12px;
+            font-size: 11px;
             color: #ddd;
+            margin-top: 2px;
         }
 
-        .art-card:hover img {
-            filter: grayscale(0%) brightness(1.1);
-            transform: scale(1.05);
+        .art-card:hover img,
+        .art-card.active img {
+            filter: grayscale(0%) brightness(1.08);
+            transform: scale(1.04);
         }
 
-        .art-card:hover .art-info {
+        .art-card:hover .art-info,
+        .art-card.active .art-info {
             bottom: 0;
         }
 
@@ -423,8 +449,9 @@
         ========================================================= */
         .btn-launch {
             display: inline-block;
-            margin-top: 20px;
-            padding: 10px 20px;
+            margin-top: 18px;
+            padding: 12px 20px;
+            min-height: 44px;
             background: var(--neon);
             color: #000;
             text-decoration: none;
@@ -433,7 +460,7 @@
             font-size: 12px;
             letter-spacing: 1px;
             border: none;
-            border-radius: 3px;
+            border-radius: 4px;
             cursor: pointer;
             text-align: center;
             transition: 0.3s;
@@ -458,8 +485,9 @@
             justify-content: space-between;
             align-items: center;
             font-weight: bold;
-            letter-spacing: 1px;
-            font-size: 14px;
+            letter-spacing: 0.8px;
+            font-size: 13px;
+            gap: 10px;
         }
 
         .bar {
@@ -538,12 +566,12 @@
            MINI MUSIC PLAYER
         ========================================================= */
         .mini-player {
-            margin-top: 20px;
+            margin-top: 18px;
             display: none;
             border: 1px solid var(--pink);
-            background: rgba(0, 0, 0, 0.4);
+            background: rgba(0, 0, 0, 0.45);
             padding: 15px;
-            border-radius: 4px;
+            border-radius: 6px;
         }
 
         .mini-player.active {
@@ -558,11 +586,11 @@
 
         .p-bar-bg {
             width: 100%;
-            height: 6px;
+            height: 10px;
             background: #222;
             margin: 12px 0;
             cursor: pointer;
-            border-radius: 3px;
+            border-radius: 5px;
             overflow: hidden;
         }
 
@@ -576,17 +604,22 @@
         .m-controls {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
         }
 
         .m-btn {
             background: none;
             border: 1px solid var(--text);
             color: var(--text);
-            padding: 6px 12px;
-            border-radius: 3px;
+            padding: 8px 14px;
+            min-width: 44px;
+            min-height: 44px;
+            border-radius: 4px;
             cursor: pointer;
             transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .m-btn:hover {
@@ -607,11 +640,11 @@
         #contactForm textarea {
             width: 100%;
             padding: 15px;
-            background: rgba(0, 0, 0, 0.45);
+            background: rgba(0, 0, 0, 0.5);
             border: 1px solid var(--glass);
             color: var(--text);
             font-family: 'Courier New', monospace;
-            font-size: 14px;
+            font-size: 16px;
             border-radius: 4px;
             transition: border-color 0.3s, box-shadow 0.3s;
         }
@@ -634,6 +667,7 @@
             color: var(--neon);
             display: none;
             margin-top: 5px;
+            word-break: break-word;
         }
 
         /* =========================================================
@@ -642,8 +676,8 @@
         footer {
             position: relative;
             text-align: center;
-            padding: 45px 20px;
-            margin-top: 80px;
+            padding: 40px 20px;
+            margin-top: 70px;
             background: linear-gradient(
                 90deg,
                 rgba(255, 0, 85, 0.35),
@@ -659,9 +693,9 @@
             background-size: 300% 100%;
             animation: wave7Colors 8s linear infinite;
             backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
         }
 
-        /* Glowing 7-color traveling top line on Footer */
         footer::before {
             content: "";
             position: absolute;
@@ -689,13 +723,20 @@
         }
 
         .social {
-            margin-bottom: 15px;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: center;
+            gap: 16px;
         }
 
         .social a {
             color: #ffffff;
             font-size: 24px;
-            margin: 0 15px;
+            min-width: 44px;
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
             transition: 0.3s;
         }
@@ -711,43 +752,97 @@
             opacity: 0.85;
             letter-spacing: 1px;
             text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+            line-height: 1.5;
         }
 
         /* =========================================================
-           RESPONSIVE / MOBILE
+           RESPONSIVE / MOBILE OPTIMIZATIONS
         ========================================================= */
         @media (max-width: 768px) {
+            html {
+                scroll-padding-top: 108px;
+            }
+
+            body {
+                background-attachment: scroll;
+            }
+
             header {
-                padding: 12px 15px;
-                flex-wrap: wrap;
-                gap: 10px;
+                padding: 10px 14px;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+            }
+
+            .header-top {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
             }
 
             header h1 {
-                font-size: 15px;
+                font-size: 14px;
+                letter-spacing: 1.2px;
+            }
+
+            nav {
+                justify-content: space-between;
+                gap: 6px;
+                width: 100%;
             }
 
             nav a {
-                margin-left: 10px;
-                font-size: 11px;
+                margin-left: 0;
+                padding: 6px 4px;
+                font-size: 10px;
+                letter-spacing: 0.5px;
             }
 
             #theme-toggle {
-                margin-left: 10px;
+                margin-left: 0;
+                min-width: 34px;
+                min-height: 34px;
                 padding: 4px 8px;
             }
 
             section {
-                margin: 50px 15px;
-                padding: 25px;
+                margin: 36px 14px;
+                padding: 22px 18px;
             }
 
             .hero {
-                padding: 80px 15px 0;
+                min-height: 76vh;
+                padding: 125px 16px 24px;
             }
 
             .typewriter {
                 font-size: 13px;
+                white-space: normal;
+                border-right: none;
+                width: auto;
+                animation: fadeIn 0.8s ease forwards;
+            }
+
+            .app-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .art-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .btn-launch {
+                width: 100%;
+            }
+
+            #contactForm .btn-launch {
+                align-self: stretch;
             }
         }
     </style>
@@ -759,23 +854,25 @@
          HEADER
     ========================================================= -->
     <header>
-        <h1>
-            ARUN OFFICIAL.COM SYSTEM
-            <span class="verified-badge" title="Verified System">
-                <i class="fa-solid fa-circle-check"></i>
-            </span>
-        </h1>
+        <div class="header-top">
+            <h1>
+                ARUN OFFICIAL.COM SYSTEM
+                <span class="verified-badge" title="Verified System">
+                    <i class="fa-solid fa-circle-check"></i>
+                </span>
+            </h1>
 
-        <nav>
+            <button id="theme-toggle" class="mobile-only-toggle" title="Toggle Anime Dark Mode" aria-label="Toggle Anime Dark Mode">
+                <i class="fa-solid fa-moon" id="theme-icon"></i>
+            </button>
+        </div>
+
+        <nav aria-label="Primary Navigation">
             <a href="#about">ABOUT</a>
             <a href="#apps">PROJECTS</a>
             <a href="#visual-archive">GALLERY</a>
             <a href="#skills">SKILLS</a>
             <a href="#contact">CONTACT</a>
-
-            <button id="theme-toggle" title="Toggle Anime Dark Mode">
-                <i class="fa-solid fa-moon" id="theme-icon"></i>
-            </button>
         </nav>
     </header>
 
@@ -829,18 +926,18 @@
                         </div>
 
                         <div class="m-controls">
-                            <button class="m-btn" onclick="prevTrack()" title="Previous">
+                            <button class="m-btn" onclick="prevTrack()" title="Previous" aria-label="Previous Track">
                                 <i class="fa-solid fa-backward"></i>
                             </button>
-                            <button class="m-btn" id="play-trigger" onclick="handlePlay()" title="Play/Pause">
+                            <button class="m-btn" id="play-trigger" onclick="handlePlay()" title="Play/Pause" aria-label="Play or Pause Track">
                                 <i class="fa-solid fa-play"></i>
                             </button>
-                            <button class="m-btn" onclick="nextTrack()" title="Next">
+                            <button class="m-btn" onclick="nextTrack()" title="Next" aria-label="Next Track">
                                 <i class="fa-solid fa-forward"></i>
                             </button>
                         </div>
 
-                        <audio id="audio-element"></audio>
+                        <audio id="audio-element" preload="none"></audio>
                     </div>
                 </div>
             </div>
@@ -879,7 +976,7 @@
 
         <div class="art-grid">
             <div class="art-card">
-                <img src="1.web.jpeg" alt="Time and Wear">
+                <img src="1.web.jpeg" alt="Time and Wear" loading="lazy">
                 <div class="art-info">
                     <h4>TIME and Wear</h4>
                     <p>THEME: CHARACTER DESIGN</p>
@@ -887,7 +984,7 @@
             </div>
 
             <div class="art-card">
-                <img src="2.web.jpeg" alt="Sketch Art Time and Wear">
+                <img src="2.web.jpeg" alt="Sketch Art Time and Wear" loading="lazy">
                 <div class="art-info">
                     <h4>Sketch.art Time and Wear</h4>
                     <p>STATUS: ONLINE</p>
@@ -895,7 +992,7 @@
             </div>
 
             <div class="art-card">
-                <img src="3.web.jpeg" alt="Coffee Time Anime">
+                <img src="3.web.jpeg" alt="Coffee Time Anime" loading="lazy">
                 <div class="art-info">
                     <h4>CoffeeTimeAnime</h4>
                     <p>STATUS: ONLINE</p>
@@ -903,7 +1000,7 @@
             </div>
 
             <div class="art-card">
-                <img src="4.web.jpeg" alt="Over the World Anime">
+                <img src="4.web.jpeg" alt="Over the World Anime" loading="lazy">
                 <div class="art-info">
                     <h4>Over the World Anime</h4>
                     <p>STATUS: ONLINE</p>
@@ -911,7 +1008,7 @@
             </div>
 
             <div class="art-card">
-                <img src="5.web.jpeg" alt="1066 Silver Screen">
+                <img src="5.web.jpeg" alt="1066 Silver Screen" loading="lazy">
                 <div class="art-info">
                     <h4>1066 Silver Screen</h4>
                     <p>STATUS: ONLINE</p>
@@ -919,7 +1016,7 @@
             </div>
 
             <div class="art-card">
-                <img src="6.web.jpeg" alt="Night Owl">
+                <img src="6.web.jpeg" alt="Night Owl" loading="lazy">
                 <div class="art-info">
                     <h4>Night Owl</h4>
                     <p>STATUS: ONLINE</p>
@@ -927,7 +1024,7 @@
             </div>
 
             <div class="art-card">
-                <img src="7.web.jpeg" alt="Chibi Fox">
+                <img src="7.web.jpeg" alt="Chibi Fox" loading="lazy">
                 <div class="art-info">
                     <h4>Chibi.fox</h4>
                     <p>STATUS: ONLINE</p>
@@ -935,7 +1032,7 @@
             </div>
 
             <div class="art-card">
-                <img src="133.jpg" alt="Free Day Final Result">
+                <img src="133.jpg" alt="Free Day Final Result" loading="lazy">
                 <div class="art-info">
                     <h4>Free Day Final Result</h4>
                     <p>STATUS: ONLINE</p>
@@ -943,7 +1040,7 @@
             </div>
 
             <div class="art-card">
-                <img src="9.web.jpeg" alt="Anime Image">
+                <img src="9.web.jpeg" alt="Anime Image" loading="lazy">
                 <div class="art-info">
                     <h4>ANIME IMAGE</h4>
                     <p>STATUS: ONLINE</p>
@@ -996,8 +1093,8 @@
         <h2>&gt; SEND_ENCRYPTED_MESSAGE</h2>
 
         <form id="contactForm">
-            <input type="text" id="senderName" placeholder="IDENTITY // NAME" required>
-            <input type="email" id="senderEmail" placeholder="RETURN_NODE // EMAIL" required>
+            <input type="text" id="senderName" placeholder="IDENTITY // NAME" autocomplete="name" required>
+            <input type="email" id="senderEmail" placeholder="RETURN_NODE // EMAIL" autocomplete="email" required>
             <textarea id="senderMsg" rows="5" placeholder="TRANSMISSION_PAYLOAD // MESSAGE" required></textarea>
             <button type="submit" class="btn-launch" style="align-self: flex-start;">
                 Transmit Signal
@@ -1012,11 +1109,11 @@
     <footer>
         <div class="social">
             <a href="https://github.com/SnowBlaze1" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
-  <i class="fa-brands fa-github" aria-hidden="true"></i>
-</a>
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+            </a>
             <a href="https://youtube.com/" aria-label="YouTube" target="_blank" rel="noopener noreferrer">
-    <i class="fa-brands fa-youtube" aria-hidden="true"></i>
-</a>
+                <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+            </a>
             <a href="#" aria-label="ArtStation"><i class="fa-brands fa-artstation"></i></a>
         </div>
         <p>&copy; 2026 ARUN OFFICIAL.COM SYSTEM // ALL RIGHTS RESERVED</p>
@@ -1051,7 +1148,21 @@
         });
 
         /* ---------------------------------------------------------
-           2. SCROLL REVEAL & SKILL BAR ANIMATION
+           2. GALLERY TAP-TO-REVEAL FOR MOBILE TOUCH SCREENS
+        --------------------------------------------------------- */
+        const artCards = document.querySelectorAll('.art-card');
+        artCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const alreadyActive = card.classList.contains('active');
+                artCards.forEach(c => c.classList.remove('active'));
+                if (!alreadyActive) {
+                    card.classList.add('active');
+                }
+            });
+        });
+
+        /* ---------------------------------------------------------
+           3. SCROLL REVEAL & SKILL BAR ANIMATION
         --------------------------------------------------------- */
         const sections = document.querySelectorAll('section');
         const skillFills = document.querySelectorAll('.fill');
@@ -1069,12 +1180,12 @@
                     }
                 }
             });
-        }, { threshold: 0.15 });
+        }, { threshold: 0.12 });
 
         sections.forEach(sec => observer.observe(sec));
 
         /* ---------------------------------------------------------
-           3. NEURAL AUDIO MINI-PLAYER
+           4. NEURAL AUDIO MINI-PLAYER
         --------------------------------------------------------- */
         const miniPlayer = document.getElementById('mini-player');
         const audioEl = document.getElementById('audio-element');
@@ -1138,14 +1249,15 @@
 
         progressWrap.addEventListener('click', (e) => {
             const width = progressWrap.clientWidth;
-            const clickX = e.offsetX;
-            if (audioEl.duration) {
+            const rect = progressWrap.getBoundingClientRect();
+            const clickX = e.clientX - rect.left;
+            if (audioEl.duration && width > 0) {
                 audioEl.currentTime = (clickX / width) * audioEl.duration;
             }
         });
 
         /* ---------------------------------------------------------
-           4. ENCRYPTED CONTACT FORM HANDLER
+           5. ENCRYPTED CONTACT FORM HANDLER
         --------------------------------------------------------- */
         const contactForm = document.getElementById('contactForm');
         const formStatus = document.getElementById('form-status');
